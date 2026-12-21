@@ -10,11 +10,9 @@
 
 <header>
   <p class="app">VuzykDev</p>
-  <h1>Privacy Policies</h1>
 </header>
 
 <p id="notice" class="notice" hidden></p>
-<p>Choose an app to read its privacy policy.</p>
 
 <ul id="apps" class="apps"></ul>
 
@@ -25,8 +23,17 @@
       <div class="info">
         <span class="name">Lines 98: Pure Balls Puzzle</span>
         <span class="desc">Balls puzzle game</span>
-        <span class="links"><a class="btn primary" href="lines98/">Privacy policy</a><a class="btn" href="lines98/licenses/">Licenses</a></span>
       </div>
+      <span class="links"><a class="btn primary" href="lines98/">Privacy policy</a><a class="btn" href="lines98/licenses/">Licenses</a></span>
+      <span class="stores"><a href="https://play.google.com/store/apps/details?id=com.vuzykdev.lines98" title="Google Play"><img class="store-icon" src="google-play.svg" alt="Google Play" width="124" height="36"></a></span>
+    </li>
+    <li>
+      <img class="icon" src="imlearning/icon.png" alt="" width="52" height="52">
+      <div class="info">
+        <span class="name">I'm Learning</span>
+        <span class="desc">Offline flashcards for foreign words</span>
+      </div>
+      <span class="links"><a class="btn primary" href="imlearning/">Privacy policy</a><a class="btn" href="imlearning/licenses/">Licenses</a></span>
     </li>
   </ul>
 </noscript>
@@ -36,9 +43,13 @@
 <script>
 // To add an app: add an entry here and put its policy in <slug>/index.html.
 // Set licenses: true when <slug>/licenses/index.html exists.
-// Put the app icon in <slug>/icon.svg and set icon: true; otherwise the first letter is shown.
+// Set store to the app's store URL when available.
+// Put the app icon in <slug>/icon.svg and set icon: true.
+// A raster icon sets icon to its filename, such as "icon.png".
+// Otherwise the first letter is shown.
 var APPS = [
-  { slug: "lines98", name: "Lines 98: Pure Balls Puzzle", desc: "Balls puzzle game", icon: true, licenses: true }
+  { slug: "lines98", name: "Lines 98: Pure Balls Puzzle", desc: "Balls puzzle game", icon: true, licenses: true, store: "https://play.google.com/store/apps/details?id=com.vuzykdev.lines98" },
+  { slug: "imlearning", name: "I'm Learning", desc: "Offline flashcards for foreign words", icon: "icon.png", licenses: true }
 ];
 
 // Direct links: ?app=lines98 or #lines98 open that app's policy.
@@ -82,7 +93,7 @@ APPS.forEach(function (app) {
   var icon;
   if (app.icon) {
     icon = el("img", "icon");
-    icon.src = app.slug + "/icon.svg";
+    icon.src = app.slug + "/" + (app.icon === true ? "icon.svg" : app.icon);
     icon.alt = "";
     icon.width = icon.height = 52;
   } else {
@@ -95,9 +106,22 @@ APPS.forEach(function (app) {
   var links = el("span", "links");
   links.appendChild(link("btn primary", app.slug + "/", "Privacy policy"));
   if (app.licenses) links.appendChild(link("btn", app.slug + "/licenses/", "Licenses"));
-  info.appendChild(links);
   li.appendChild(icon);
   li.appendChild(info);
+  li.appendChild(links);
+  if (app.store) {
+    var stores = el("span", "stores");
+    var storeLink = link("", app.store, "");
+    storeLink.title = "Google Play";
+    var storeIcon = el("img", "store-icon");
+    storeIcon.src = "google-play.svg";
+    storeIcon.alt = "Google Play";
+    storeIcon.width = 124;
+    storeIcon.height = 36;
+    storeLink.appendChild(storeIcon);
+    stores.appendChild(storeLink);
+    li.appendChild(stores);
+  }
   list.appendChild(li);
 });
 </script>

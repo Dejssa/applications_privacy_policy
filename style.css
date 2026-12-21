@@ -17,8 +17,9 @@ h3 { font-size: 1.1rem; margin-top: 1.5em; }
 .apps { list-style: none; padding: 0; display: grid; gap: 14px; }
 .apps li {
   display: flex;
-  gap: 16px;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
   padding: 16px 18px;
   border: 1px solid #ddd;
   border-radius: 12px;
@@ -41,10 +42,13 @@ h3 { font-size: 1.1rem; margin-top: 1.5em; }
   background: linear-gradient(135deg, #3b82c4, #6a5acd);
 }
 img.icon { background: none; object-fit: contain; }
-.apps .info { min-width: 0; }
+.apps .info { flex: 1; min-width: 0; }
 .apps .name { display: block; font-weight: 600; font-size: 1.1rem; }
 .apps .desc { display: block; color: #666; font-size: 0.95rem; }
-.apps .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.apps .links { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.apps .stores { flex: 0 0 100%; margin-top: 8px; color: #666; font-size: 0.95rem; }
+.apps .stores a { display: inline-flex; align-items: center; }
+.store-icon { display: block; width: 124px; height: 36px; }
 .btn {
   display: inline-block;
   padding: 5px 14px;
@@ -79,7 +83,7 @@ footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid #ccc; color: #
   .btn:hover, .btn:focus { background: #1d2a38; }
   .btn.primary { background: #3b82c4; border-color: #3b82c4; color: #fff; }
   .btn.primary:hover, .btn.primary:focus { background: #4a92d4; }
-  .updated, footer, .apps .desc { color: #aaa; }
+  .updated, footer, .apps .desc, .apps .stores { color: #aaa; }
   .notice { background: #3a2f1c; border-left-color: #d9962b; }
   pre.license { background: #222; border-color: #444; }
   a { color: #8ec1f5; }
